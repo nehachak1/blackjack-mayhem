@@ -50,3 +50,5 @@ main.js.map
 
 # Other
 sbt-launch.jar
+.sbtboot/
+.sbt-global/

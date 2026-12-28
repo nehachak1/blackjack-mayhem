@@ -1,36 +1,64 @@
-# Proposal
+# Blackjack Mayhem
 
-The basic idea is a turn-based card game, with additional special cards that give powerups and additional functionalities that enable the players (2-4) to interact with one another. 
-This interaction is manifested through the ability to select an opponent to attack and inflict damage on their health points. 
-The damage infliction system between players will be done through the ability of betting your currently available health points. 
-The ability to attack anyone will only be enabled if the player has won the round (his hand is <= 21 && his hand > dealer's hand). 
-We will be using blackjack cards as a base, with our own three custom cards, in addition, that enable powerups
+> A real-time multiplayer card game where you bet your health points on blackjack hands and attack your opponents.
 
-# User Stories
-As a player, when I am in a multiplayer match, I want to play a turn-based blackjack-style card game so that I can compete directly against other players.
+![Game mockup 1](mockups/app1.png)
+![Game mockup 2](mockups/app2.png)
 
-As a player, when I win a hand, I want to bet my health points and choose an opponent to attack so that my decisions directly affect other players’ outcomes.
+*Design mockups of the game.*
 
-As a player, when other players take actions, I want to see the game update in real time so that the match feels interactive and competitive.
+## Overview
 
-# Requirements
-The application is a multiplayer, turn-based card game inspired by Blackjack, designed for two to four players. Each player has a fixed amount of health points (HP), which are wagered during each round. At the start of a hand, players place a bet and select an opponent to attack if they win. The game follows standard Blackjack mechanics for dealing and evaluating hands, and players may choose to hit or stand on their turn. If a player wins against the dealer, they deal damage equal to their bet to the selected opponent and recover part of their wager, while losing or busting results in no damage dealt.
+Two to four players start with 20 health points (HP) each. Every round, you bet some of your HP, choose an opponent and play a blackjack hand against the dealer. If you win, your target takes damage equal to your bet. The last player alive wins.
 
-To introduce strategic variety and player interaction, the game includes special “Mayhem Cards” that modify normal gameplay. These cards are mixed into the deck and can either trigger immediate effects when dealt or conditional effects when a player wins a hand. The game enforces rules to prevent softlocks and ensure that players are always able to continue playing, even at low health. Players are eliminated when their health reaches zero, and rounds continue until only one player remains.
+The server handles all the game logic, and the browser client shows the current state and updates live.
 
-The game is implemented as a real-time web application with a client–server architecture. All game logic, including card dealing, hand evaluation, turn order, and win conditions, is handled server-side to ensure fairness and prevent cheating. The client displays the current game state, including player hands, health points, available actions, and round results, and updates instantly as players take actions. The user interface is designed to be intuitive for players familiar with Blackjack, with clear buttons and visual feedback indicating valid actions and game state changes.
+## Features
 
-# Roles - 
-Ferit (Backend) - Handles the transition & projection states, including the subsequent card & deck management, according to the rules of the game.
-Vali (Backend) - Sets up the overarching backend logic architecture & integration between the two sides (backend & frontend) of the project, as well as initialising the initial state of the state machine.
-		Creates unit tests for the initial, transition and projection states.
-Yigit (Frontend) - Creates the classes and drawables to be used in frontend within the scope of the webapp. Responsible for the drawing of project mockups.
-Neha (Frontend) - Implements core frontend UI elements and animations, including buttons, card and status displays, HP counters, betting input, and round indicators. 
-		Handles opponent popups, player labels, and betting displays, and contributes to frontend logic for player-selection flows
+- Real-time matches for two to four players
+- Betting, targeting, dealing and rematch phases
+- Three special Mayhem cards:
+  - **Saboteur:** forces your target to hit while you stand
+  - **Wild Ace:** takes a random value from 5 to 11
+  - **Vanguard:** shields you if your hand wins
+- Server-side rules, so clients can't cheat
 
-# Mockups - 
-![App 1 Mockup](mockups/app1.png)
-![App 2 Mockup](mockups/app2.png)
+## Tech Stack
 
-# Getting Started/User Manual
-To start the app, open the web application in your browser and create or join a game lobby. Once at least two players, and maximum four player, are in the lobby, the game can be started when each player clicks "Ready". Each round begins with players betting a portion of their health points, before choosing who to target. During your turn, use the on-screen buttons to hit or stand, and the game will automatically resolve the round, apply any special card effects, and update all players in real time until a winner is determined.
+Scala 3, Scala.js, sbt, ScalaTags, CSS
+
+## How to Run
+
+You need a JDK and [sbt](https://www.scala-sbt.org).
+
+```bash
+git clone https://github.com/nehachak1/Blackjack-Mayhem.git
+cd Blackjack-Mayhem
+sbt run
+```
+
+Open the address shown in the terminal, then create or join a lobby. The game starts once at least two players are ready.
+
+The build downloads the CS-214 web app library from EPFL's GitLab, so it only works if you can access that server.
+
+## Project Structure
+
+```text
+├── apps/
+│   ├── jvm/       server: game logic, card images and tests
+│   ├── js/        browser client
+│   └── shared/    types and messages used by both
+├── mockups/       design mockups
+└── build.sbt
+```
+
+## Team
+
+- **Neha (frontend):** core interface and animations, including buttons, card and status displays, HP counters, betting input and round indicators. Also opponent popups and player selection.
+- **Yigit (frontend):** classes and drawables for the web app, and the mockups
+- **Vali (backend):** overall backend architecture, integration with the frontend, initial state and unit tests
+- **Ferit (backend):** state transitions and projections, card and deck management
+
+## Course Context
+
+Built for **CS-214 Software Construction** at EPFL.
